@@ -20,6 +20,8 @@ const prisma = new PrismaClient();
  * const userId = req.user.id;
  * const userEmail = req.user.email;
  */
+
+// NOTIFICATIONS_REVIEW: This Request and Response need to contain the correct objects
 export const authMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = req.headers['x-auth-user-id'] as string;

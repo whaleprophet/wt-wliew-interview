@@ -10,6 +10,7 @@ export type NotificationEntityData = {
   updatedAt: Date | string;
 };
 
+////NOTIFICATIONS_REVIEW Is there a NotificationsDTO? Should there be one?
 export class NotificationEntity extends BaseEntity {
   userId: string;
   message: string;

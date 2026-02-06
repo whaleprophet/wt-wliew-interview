@@ -1,10 +1,15 @@
 import { prisma } from '$prisma/client';
+import {ValidationError} from "$utils/errors";
 
 export type NotificationServiceSendParams = {
   userId: string;
   message: string;
   type: string;
 };
+
+
+//NOTIFICATIONS_REVIEW There's a lot of unused functionality here, can we use them instead of relying on prisma
+// in the controller?
 
 export class NotificationService {
   async send(data: NotificationServiceSendParams) {
@@ -31,13 +36,15 @@ export class NotificationService {
     }
   }
 
-  async markAsRead(notificationId: string) {
+
+  // need to validate who the message is for?
+  async markAsRead(notificationId: string, userId: string) {
     const notification = await prisma.notification.findUnique({
-      where: { id: notificationId },
+      where: { id: notificationId, userId: userId, readAt: null },
     });
 
     if (!notification) {
-      throw new Error('Notification not found');
+      throw new ValidationError('Notification not found');
     }
 
     return prisma.notification.update({

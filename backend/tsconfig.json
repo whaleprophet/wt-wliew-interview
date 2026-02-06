@@ -41,7 +41,7 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false
   },
-  "include": ["src/**/*", "envs/**/*", "alias/**/*", "prisma.config.ts", "@types/**/*"],
+  "include": ["src/**/*", "envs/**/*", "alias/**/*", "prisma.config.ts", "@types/**/*",  "@types/*"],
   "exclude": ["node_modules", "dist", "specs"],
   "ts-node": {
     "files": true

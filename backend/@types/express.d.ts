@@ -4,6 +4,8 @@ declare global {
       id: string;
     }
 
+
+    //NOTIFICATIONS_REVIEW: does request body have to be added here?
     export interface Request {
       /**
        * Authenticated user object
